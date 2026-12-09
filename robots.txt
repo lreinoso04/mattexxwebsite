@@ -1,0 +1,38 @@
+# Mattexx LLC (www.mattexx.net) — Search Engine & AI Answer Engine Robots Policy
+User-agent: *
+Allow: /
+
+# Explicitly Allow Major Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Explicitly Allow AI Search & Generative Engine Optimization (GEO) Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://www.mattexx.net/sitemap.xml
+# AI / LLM Context Directory: https://www.mattexx.net/llms.txt
