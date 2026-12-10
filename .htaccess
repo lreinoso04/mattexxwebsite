@@ -40,6 +40,7 @@ ErrorDocument 404 /404.html
   AddType "text/plain; charset=utf-8" .txt
   AddType "application/xml; charset=utf-8" .xml
   AddType "image/png" .png
+  AddType "image/x-icon" .ico
 </IfModule>
 
 # 4. Gzip / Deflate Compression
@@ -55,4 +56,5 @@ ErrorDocument 404 /404.html
   ExpiresByType application/javascript "access plus 30 days"
   ExpiresByType image/png "access plus 90 days"
   ExpiresByType image/jpeg "access plus 90 days"
+  ExpiresByType image/x-icon "access plus 7 days"
 </IfModule>
