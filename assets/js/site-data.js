@@ -6,14 +6,15 @@
 window.SITE_CONFIG = {
   brandName: 'Mattexx LLC',
   domain: 'www.mattexx.net',
-  phonePrimary: '(904) 300-0539',
-  phonePrimaryHref: 'tel:+19043000539',
-  phoneEmergency: '(904) 300-0539',
-  phoneEmergencyHref: 'tel:+19043000539',
+  phonePrimary: '(201) 877-9868',
+  phonePrimaryHref: 'tel:+12018779868',
+  phoneEmergency: '(201) 877-9868',
+  phoneEmergencyHref: 'tel:+12018779868',
+  faxPrimary: '(904) 659-6086',
   emailPrimary: 'coronadoe@mattexx.net',
   emailHref: 'mailto:coronadoe@mattexx.net',
   cityState: 'Jacksonville, FL',
-  addressPrimary: '2978 Snell Street, Jacksonville, FL, USA',
+  addressPrimary: '5218 Jammes Rd Suite B 13, Jacksonville, Florida 32218',
   addressNote: 'In-Office by Appointment & 24/7 Mobile On-Site Service across Greater Jacksonville',
   hoursSummary: 'In-Office By Appointment · 24/7 Emergency & After-Hours Mobile Dispatch',
   cancellationRule: '24-hour advance notice required. Cancellations, rescheduling under 24h, or no-shows incur a 50% service fee.',
@@ -503,8 +504,8 @@ window.I18N_DICTIONARY = {
    COVERAGE ZONES, MULTILINGUAL CHAT TEMPLATES & SMART TEST FINDER TREE
    ========================================================================== */
 
-window.SITE_CONFIG.whatsappDigits = '19043000539';
-window.SITE_CONFIG.smsHref = 'sms:+19043000539';
+window.SITE_CONFIG.whatsappDigits = '12018779868';
+window.SITE_CONFIG.smsHref = 'sms:+12018779868';
 
 window.CHAT_GREETINGS = {
   en: {
@@ -627,7 +628,7 @@ window.TEST_WIZARD_TREE = {
       {
         title: '24/7 Post-Accident or Reasonable Suspicion (Urgent)',
         recService: '24/7 Emergency Mobile Post-Accident Dispatch',
-        prep: 'Time-critical (2–8h alcohol / 32h drug window). Call (904) 300-0539 immediately after submitting for live collector ETA.'
+        prep: 'Time-critical (2–8h alcohol / 32h drug window). Call (201) 877-9868 immediately after submitting for live collector ETA.'
       },
       {
         title: 'LiveScan Fingerprinting or Form I-9 / E-Verify',

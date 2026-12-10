@@ -2029,3 +2029,88 @@ code {
     padding: 20px 16px;
   }
 }
+
+
+/* 6. Discreet Footer Web-Design Note & Executive Studio Showcase Modal */
+.web-promo-note {
+  margin-top: 26px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.web-promo-note-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: #E2E8F0;
+}
+.web-promo-note-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-web-yes {
+  background: linear-gradient(125deg, #0D9488 0%, #4F46E5 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 15px;
+  font-size: 12.8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.btn-web-yes:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+}
+.btn-web-no {
+  background: rgba(255, 255, 255, 0.07);
+  color: #94A3B8;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12.2px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all var(--transition);
+}
+.btn-web-no:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.14);
+}
+.web-studio-header {
+  background: linear-gradient(130deg, #0F172A 0%, #312E81 52%, #0F766E 100%) !important;
+}
+.web-studio-perks {
+  display: grid;
+  gap: 8px;
+  background: var(--ice-50);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 16px;
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  color: var(--ink-800);
+}
+.web-studio-cta-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+@media (max-width: 640px) {
+  .web-studio-cta-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -221,6 +221,7 @@
                 <h4>${escHtml(tc('footer_col_contact'))}</h4>
                 <div class="footer-contact-list">
                   <div><strong style="color:#FFF;">${escHtml(tc('footer_phone_lbl'))}</strong><br/><a href="${escHtml(cfg.phonePrimaryHref)}" style="color:#5EEAD4; font-weight:700;">${escHtml(cfg.phonePrimary)}</a></div>
+                  ${cfg.faxPrimary ? `<div><strong style="color:#FFF;">${escHtml(tc('footer_fax_lbl'))}</strong> ${escHtml(cfg.faxPrimary)}</div>` : ''}
                   <div><strong style="color:#FFF;">${escHtml(tc('footer_email_lbl'))}</strong><br/><a href="${escHtml(cfg.emailHref)}">${escHtml(cfg.emailPrimary)}</a></div>
                   <div><strong style="color:#FFF;">${escHtml(tc('footer_loc_lbl'))}</strong><br/>${escHtml(cfg.addressPrimary)}<br/><span style="font-size:12.5px; color:#94A3B8;">${escHtml(tc('footer_hours'))}</span></div>
                   <div style="margin-top:4px;"><a href="about-contact.html#clinic-map" style="display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:9px; background:rgba(20,184,166,0.16); border:1px solid rgba(94,234,212,0.35); color:#5EEAD4; font-size:12.5px; font-weight:700;">${escHtml(tc('footer_gps_btn'))}</a></div>
@@ -228,12 +229,15 @@
               </div>
             </div>
 
+            ${renderFooterWebNoteHtml()}
+
             <div class="footer-bottom">
               <div>© ${new Date().getFullYear()} ${escHtml(cfg.brandName)}. ${escHtml(tc('footer_rights'))}</div>
-              <div style="display:flex; gap:18px; flex-wrap:wrap;">
+              <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:center;">
                 <a href="privacy-terms.html#privacy">${escHtml(tc('footer_priv'))}</a>
                 <a href="privacy-terms.html#terms">${escHtml(tc('footer_terms'))}</a>
                 <a href="llms.txt">${escHtml(tc('footer_ai'))}</a>
+                <button type="button" data-open-web-promo="1" style="background:none; border:none; color:#5EEAD4; font-size:12.8px; font-weight:700; cursor:pointer; padding:0; font-family:inherit;">${escHtml(((window.WEB_STUDIO_PROMO && window.WEB_STUDIO_PROMO[currentLang]) || (window.WEB_STUDIO_PROMO && window.WEB_STUDIO_PROMO.en) || {}).mini_link || '✨ Web Design')}</button>
               </div>
             </div>
           </div>
@@ -241,9 +245,19 @@
       `;
     }
 
+    const dismissBtn = document.getElementById('dismissWebNoteBtn');
+    if (dismissBtn) {
+      dismissBtn.onclick = function () {
+        try { sessionStorage.setItem('mattexx_hide_web_note', '1'); } catch (e) {}
+        const noteBox = document.getElementById('footerWebPromoNote');
+        if (noteBox) noteBox.style.display = 'none';
+      };
+    }
+
     ensureMobileQuickDock();
     ensureFloatingChatWidget();
     ensureBookingModal(true);
+    ensureWebPromoModal(true);
     bindHeaderEvents();
   }
 
@@ -400,7 +414,7 @@
 
   /* ================= 100% FULL-SITE 4-LANGUAGE TREEWALKER ENGINE ================= */
   const DYNAMIC_SKIP_IDS = new Set([
-    'global-header', 'global-footer', 'bookingModal', 'floatingChatWrap', 'mobileQuickDock',
+    'global-header', 'global-footer', 'bookingModal', 'webPromoModal', 'floatingChatWrap', 'mobileQuickDock',
     'smartTestWizard', 'coverageExplorerMount', 'catalogTabs', 'catalogGrid', 'catalogCount',
     'turnaroundTimelineMount', 'clinicDirectionsMount', 'corporateBundlesMount',
     'docQuoteUploadMount', 'labOrderUploadMount', 'smart404Mount'
@@ -924,10 +938,10 @@
     if (!mount || !window.CLINIC_MAP_DATA) return;
     const md = window.CLINIC_MAP_DATA[currentLang] || window.CLINIC_MAP_DATA.en;
 
-    const gmapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=2978+Snell+Street,+Jacksonville,+FL';
-    const appleUrl = 'https://maps.apple.com/?daddr=2978+Snell+Street,+Jacksonville,+FL';
-    const wazeUrl  = 'https://waze.com/ul?q=2978%20Snell%20Street%20Jacksonville%20FL&navigate=yes';
-    const embedSrc = 'https://www.google.com/maps?q=2978+Snell+Street,+Jacksonville,+FL&output=embed';
+    const gmapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=5218+Jammes+Rd+Suite+B+13,+Jacksonville,+FL';
+    const appleUrl = 'https://maps.apple.com/?daddr=5218+Jammes+Rd+Suite+B+13,+Jacksonville,+FL';
+    const wazeUrl  = 'https://waze.com/ul?q=5218%20Jammes%20Rd%20Suite%20B%2013%20Jacksonville%20FL&navigate=yes';
+    const embedSrc = 'https://www.google.com/maps?q=5218+Jammes+Rd+Suite+B+13,+Jacksonville,+FL&output=embed';
 
     mount.innerHTML = `
       <div class="section-head center">
@@ -968,7 +982,7 @@
 
         <div class="map-frame-box">
           <iframe
-            title="Mattexx LLC Clinic Location — 2978 Snell Street, Jacksonville, FL"
+            title="Mattexx LLC Clinic Location — 5218 Jammes Rd Suite B 13, Jacksonville, FL 32218"
             src="${escHtml(embedSrc)}"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
@@ -1435,8 +1449,162 @@
     };
   }
 
+  /* ================= DISCREET FOOTER NOTE & EXECUTIVE WEB STUDIO MODAL ================= */
+  function renderFooterWebNoteHtml() {
+    if (!window.WEB_STUDIO_PROMO) return '';
+    try {
+      if (sessionStorage.getItem('mattexx_hide_web_note') === '1') return '';
+    } catch (e) {}
+    const wp = window.WEB_STUDIO_PROMO[currentLang] || window.WEB_STUDIO_PROMO.en;
+    return `
+      <div class="web-promo-note" id="footerWebPromoNote" role="region" aria-label="Web Design Inquiry">
+        <div class="web-promo-note-text">
+          <strong style="color:#FFFFFF;">${escHtml(wp.note_q)}</strong>
+          <span style="color:#94A3B8;">${escHtml(wp.note_sub)}</span>
+        </div>
+        <div class="web-promo-note-actions">
+          <button type="button" class="btn-web-yes" data-open-web-promo="1">${escHtml(wp.btn_yes)}</button>
+          <button type="button" class="btn-web-no" id="dismissWebNoteBtn">${escHtml(wp.btn_no)}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function closeWebPromoModal() {
+    const m = document.getElementById('webPromoModal');
+    if (m) m.classList.remove('open');
+  }
+
+  function openWebPromoModal() {
+    ensureWebPromoModal(false);
+    const m = document.getElementById('webPromoModal');
+    if (!m) return;
+    const f = document.getElementById('webStudioLeadForm');
+    const ok = document.getElementById('webStudioLeadOk');
+    const al = document.getElementById('webStudioAlert');
+    if (f) f.style.display = 'block';
+    if (ok) ok.style.display = 'none';
+    if (al) al.classList.remove('visible');
+    m.classList.add('open');
+  }
+
+  function ensureWebPromoModal(forceRefresh) {
+    if (!window.WEB_STUDIO_PROMO) return;
+    let modal = document.getElementById('webPromoModal');
+    const wasOpen = modal && modal.classList.contains('open');
+    if (modal && !forceRefresh) return;
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'webPromoModal';
+      modal.className = 'modal-backdrop';
+      document.body.appendChild(modal);
+    }
+
+    const wp = window.WEB_STUDIO_PROMO[currentLang] || window.WEB_STUDIO_PROMO.en;
+    const waDirect = `https://wa.me/${encodeURIComponent(cfg.whatsappDigits)}?text=${encodeURIComponent(wp.wa_prefill)}`;
+    const smsDirect = `${cfg.smsHref}?body=${encodeURIComponent(wp.wa_prefill)}`;
+
+    modal.innerHTML = `
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="webPromoModalTitle">
+        <div class="modal-header web-studio-header">
+          <div>
+            <span style="font-size:11.5px; font-weight:700; color:#A5F3FC; text-transform:uppercase; letter-spacing:0.06em;">${escHtml(wp.badge)}</span>
+            <h3 id="webPromoModalTitle" style="margin-top:4px;">${escHtml(wp.title)}</h3>
+          </div>
+          <button type="button" class="modal-close" id="closeWebPromoBtn" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size:14.2px; color:var(--ink-600); margin-bottom:14px;">${escHtml(wp.desc)}</p>
+
+          <div class="web-studio-perks">
+            <div>${escHtml(wp.perk_1)}</div>
+            <div>${escHtml(wp.perk_2)}</div>
+            <div>${escHtml(wp.perk_3)}</div>
+          </div>
+
+          <div class="web-studio-cta-grid">
+            <a href="${escHtml(waDirect)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="justify-content:center;">${escHtml(wp.wa_btn)}</a>
+            <a href="${escHtml(cfg.phonePrimaryHref)}" class="btn btn-navy btn-sm" style="justify-content:center;">${escHtml(wp.call_btn)}</a>
+          </div>
+          <div style="text-align:center; margin-bottom:16px;">
+            <a href="${escHtml(smsDirect)}" style="font-size:13px; font-weight:700; color:var(--teal-600); text-decoration:underline;">${escHtml(wp.sms_btn)}</a>
+          </div>
+
+          <div style="border-top:1px solid var(--border); padding-top:14px;">
+            <div style="font-size:13.2px; font-weight:800; color:var(--heading-color); margin-bottom:10px;">${escHtml(wp.form_title)}</div>
+            <form id="webStudioLeadForm" novalidate>
+              <div class="hp-trap" aria-hidden="true">
+                <input type="text" id="hp_web_studio" tabindex="-1" autocomplete="off" />
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="wsName">${escHtml(wp.lbl_name)}</label>
+                  <input type="text" id="wsName" class="form-control" placeholder="${escHtml(wp.ph_name)}" maxlength="100" required />
+                </div>
+                <div class="form-group">
+                  <label for="wsPhone">${escHtml(wp.lbl_phone)}</label>
+                  <input type="tel" id="wsPhone" class="form-control" placeholder="(201) 877-9868" maxlength="30" required />
+                </div>
+                <div class="form-group full">
+                  <label for="wsGoal">${escHtml(wp.lbl_goal)}</label>
+                  <input type="text" id="wsGoal" class="form-control" placeholder="${escHtml(wp.ph_goal)}" maxlength="280" />
+                </div>
+              </div>
+              <div id="webStudioAlert" class="security-guard-alert" role="alert"></div>
+              <button type="submit" class="btn btn-outline" style="width:100%; margin-top:12px;">${escHtml(wp.submit_btn)}</button>
+            </form>
+
+            <div id="webStudioLeadOk" style="display:none; text-align:center; padding:14px 6px;">
+              <div style="font-size:22px; color:var(--teal-500); font-weight:800; margin-bottom:6px;">✓ ${escHtml(wp.ok_title)}</div>
+              <p style="font-size:13.5px; color:var(--ink-600); margin-bottom:14px;">${escHtml(wp.ok_desc)}</p>
+              <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <a id="wsOkWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${escHtml(wp.ok_wa)}</a>
+                <a id="wsOkMailBtn" href="#" class="btn btn-navy btn-sm">${escHtml(wp.ok_mail)}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    if (wasOpen) modal.classList.add('open');
+
+    document.getElementById('closeWebPromoBtn').onclick = closeWebPromoModal;
+    modal.onclick = function (e) {
+      if (e.target === modal) closeWebPromoModal();
+    };
+
+    document.getElementById('webStudioLeadForm').onsubmit = function (e) {
+      e.preventDefault();
+      const al = document.getElementById('webStudioAlert');
+      al.classList.remove('visible');
+      if (document.getElementById('hp_web_studio').value) return;
+
+      const name = document.getElementById('wsName').value.trim();
+      const phone = document.getElementById('wsPhone').value.trim();
+      const goal = document.getElementById('wsGoal').value.trim();
+
+      if (!name || !phone) {
+        al.textContent = wp.err_req;
+        al.classList.add('visible');
+        return;
+      }
+
+      const leadMsg = `[WEB DESIGN LEAD — Custom Website Inquiry]\nClient / Business: ${name}\nPhone / WhatsApp: ${phone}\nProject Idea: ${goal || 'Similar to Mattexx LLC website'}`;
+      document.getElementById('webStudioLeadForm').style.display = 'none';
+      document.getElementById('webStudioLeadOk').style.display = 'block';
+      document.getElementById('wsOkWaBtn').href = `https://wa.me/${encodeURIComponent(cfg.whatsappDigits)}?text=${encodeURIComponent(leadMsg)}`;
+      document.getElementById('wsOkMailBtn').href = `mailto:${cfg.emailPrimary}?subject=${encodeURIComponent('[WEB DESIGN INQUIRY] ' + name)}&body=${encodeURIComponent(leadMsg)}`;
+    };
+  }
+
   /* ================= GLOBAL DELEGATED EVENT LISTENERS (ZERO INLINE JS) ================= */
   document.addEventListener('click', function (e) {
+    const webPromoTrigger = e.target.closest('[data-open-web-promo]');
+    if (webPromoTrigger) {
+      e.preventDefault();
+      openWebPromoModal();
+      return;
+    }
     const bookTrigger = e.target.closest('[data-open-booking]');
     if (bookTrigger) {
       e.preventDefault();
@@ -1497,6 +1665,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       closeModal();
+      closeWebPromoModal();
       const nav = document.getElementById('mainNav');
       const btn = document.getElementById('mobileMenuBtn');
       if (nav && nav.classList.contains('open')) {
