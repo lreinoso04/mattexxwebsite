@@ -1,13 +1,14 @@
 # ==============================================================================
 # Mattexx LLC — Hostinger (LiteSpeed / Apache) Production Configuration
-# Security Headers, HTTPS Enforcement, AI Search UTF-8 MIME & Asset Caching
+# Security Headers, HTTPS, Legacy Google URL 301 Rescue, Smart 404 & Caching
 # ==============================================================================
 
 Options -Indexes
 DirectoryIndex index.html
 AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
 
-# 1. Force HTTPS on live domain
+# 1. Force HTTPS & Rescue Legacy Indexed URLs (301 SEO Redirects)
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTPS} !=on
@@ -17,6 +18,11 @@ AddDefaultCharset UTF-8
 
   # Block direct access to .git or hidden dotfiles (except .well-known)
   RewriteRule "(^|/)\.(?!well-known/)" - [F,L]
+
+  # Legacy Google-indexed paths -> Clean new pages (301 Permanent)
+  RewriteRule ^(booking-calendar|service-page|services-4|pricing-plans|shop|product-page|cart-page|snize-search-results-page)(/.*)?$ /services.html [R=301,L,NC]
+  RewriteRule ^about-3(/.*)?$ /privacy-terms.html [R=301,L,NC]
+  RewriteRule ^intake-form(/.*)?$ /about-contact.html [R=301,L,NC]
 </IfModule>
 
 # 2. Hardened Security & HIPAA-Conscious HTTP Headers
@@ -26,7 +32,7 @@ AddDefaultCharset UTF-8
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;"
 </IfModule>
 
 # 3. Clean UTF-8 MIME types for AI Search (llms.txt) & Sitemaps

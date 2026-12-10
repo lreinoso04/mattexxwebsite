@@ -1,10 +1,11 @@
 /* ==========================================================================
-   MATTEXX LLC — HARDENED PRODUCTION UI & SECURITY CONTROLLER
+   MATTEXX LLC — HARDENED PRODUCTION UI, 100% 4-LANG ENGINE & FEATURE CONTROLLER
    - Strict CSP Compatible (Zero Inline Scripts / Zero Inline Event Handlers)
    - XSS Output Escaping + URL Param Whitelisting
    - Honeypot Anti-Spam + Rate Cooldown + HIPAA/SSN Input Guardrail
-   - Light/Dark Theme, ADA Font Scaling (A-/A/A+), 4-Lang I18N
-   - Smart 3-Step Test Finder, Coverage Explorer, Calculators & WhatsApp Widget
+   - Light/Dark Theme, ADA Font Scaling (A-/A/A+), Full 4-Lang I18N (EN/ES/FR/HT)
+   - Smart Test Finder, 5-County Explorer, Calculators, Turnaround Timeline,
+     Interactive Map & GPS (Google/Apple/Waze), Corporate Bundles, Photo/PDF Quote, & Smart 404
    ========================================================================== */
 
 (function () {
@@ -25,7 +26,6 @@
   /* Security Helper: Detect accidental SSN (XXX-XX-XXXX) or 9-digit Tax/SSN entry */
   function containsSensitiveSSN(text) {
     if (!text) return false;
-    // Matches formatted SSN 123-45-6789 or label "SSN: 123456789"
     if (/\b(?!000|666|9\d{2})\d{3}[-\s](?!00)\d{2}[-\s](?!0000)\d{4}\b/.test(text)) {
       return true;
     }
@@ -69,10 +69,37 @@
       currentLang = savedLang;
     }
   } catch (e) {}
+  document.documentElement.setAttribute('lang', currentLang);
 
   function t(key) {
     const dict = window.I18N_DICTIONARY[currentLang] || window.I18N_DICTIONARY.en;
     return dict[key] || window.I18N_DICTIONARY.en[key] || key;
+  }
+
+  function tc(key) {
+    const chrome = (window.CHROME_I18N && window.CHROME_I18N[currentLang]) || (window.CHROME_I18N && window.CHROME_I18N.en) || {};
+    const enChrome = (window.CHROME_I18N && window.CHROME_I18N.en) || {};
+    return chrome[key] || enChrome[key] || key;
+  }
+
+  function getLocalizedCatalogItem(item) {
+    if (currentLang === 'en' || !window.CATALOG_I18N || !window.CATALOG_I18N[currentLang]) {
+      return item;
+    }
+    const tr = window.CATALOG_I18N[currentLang][item.id];
+    if (!tr) return item;
+    return {
+      id: item.id,
+      category: item.category,
+      badge: tr.badge || item.badge,
+      name: tr.name || item.name,
+      duration: tr.duration || item.duration,
+      price: tr.price || item.price,
+      priceNote: tr.priceNote || item.priceNote,
+      desc: tr.desc || item.desc,
+      origName: item.name,
+      origDesc: item.desc
+    };
   }
 
   function currentPage() {
@@ -160,52 +187,53 @@
             <div class="footer-grid">
               <div class="footer-col">
                 <img src="assets/logos/mattexx-logo-original-full-dark-bg.png" alt="Mattexx LLC — Testing. Identification. Confidence." class="footer-logo" width="232" height="194" />
-                <p style="font-size: 14px; margin-bottom: 14px; color: #E2E8F0; font-weight: 600;" data-i18n="footer_tagline">${escHtml(t('footer_tagline'))}</p>
+                <p style="font-size: 14px; margin-bottom: 14px; color: #E2E8F0; font-weight: 600;">${escHtml(t('footer_tagline'))}</p>
                 <p style="font-size: 13.5px; color: #94A3B8; line-height: 1.55;">
-                  Certified DOT 49 CFR Part 40 specimen collection, clinical phlebotomy, DNA testing, LiveScan fingerprinting, Florida Notary &amp; multilingual support in Jacksonville, FL.
+                  ${escHtml(tc('footer_desc'))}
                 </p>
               </div>
 
               <div class="footer-col">
-                <h4>Core Services</h4>
+                <h4>${escHtml(tc('footer_col_services'))}</h4>
                 <div class="footer-links">
-                  <a href="services.html?cat=drug-alcohol">DOT &amp; Non-DOT Drug / Alcohol</a>
-                  <a href="services.html?cat=dna">DNA &amp; Relationship Testing</a>
-                  <a href="services.html?cat=phlebotomy">Clinical Phlebotomy &amp; Blood Draws</a>
-                  <a href="services.html?cat=fingerprinting">LiveScan Fingerprinting &amp; E-Verify</a>
-                  <a href="services.html?cat=occupational">Occupational Health &amp; Respirator Fit</a>
-                  <a href="multilingual-notary.html">FL Notary &amp; Document Translation</a>
+                  <a href="services.html?cat=drug-alcohol">${escHtml(tc('footer_svc_1'))}</a>
+                  <a href="services.html?cat=dna">${escHtml(tc('footer_svc_2'))}</a>
+                  <a href="services.html?cat=phlebotomy">${escHtml(tc('footer_svc_3'))}</a>
+                  <a href="services.html?cat=fingerprinting">${escHtml(tc('footer_svc_4'))}</a>
+                  <a href="services.html?cat=occupational">${escHtml(tc('footer_svc_5'))}</a>
+                  <a href="multilingual-notary.html">${escHtml(tc('footer_svc_6'))}</a>
                 </div>
               </div>
 
               <div class="footer-col">
-                <h4>Quick Links &amp; AI Index</h4>
+                <h4>${escHtml(tc('footer_col_links'))}</h4>
                 <div class="footer-links">
-                  <a href="index.html">Home &amp; Smart Test Finder</a>
-                  <a href="services.html">Online Booking &amp; Prep FAQ</a>
-                  <a href="employers.html">Employer, DOT &amp; TPA Accounts</a>
-                  <a href="mobile-testing.html">24/7 Mobile Coverage &amp; Rates</a>
-                  <a href="about-contact.html">15 Clinical Credentials &amp; Contact</a>
-                  <a href="privacy-terms.html">Privacy, HIPAA &amp; 24h Cancellation</a>
+                  <a href="index.html">${escHtml(tc('footer_lnk_1'))}</a>
+                  <a href="services.html">${escHtml(tc('footer_lnk_2'))}</a>
+                  <a href="employers.html">${escHtml(tc('footer_lnk_3'))}</a>
+                  <a href="mobile-testing.html">${escHtml(tc('footer_lnk_4'))}</a>
+                  <a href="about-contact.html">${escHtml(tc('footer_lnk_5'))}</a>
+                  <a href="privacy-terms.html">${escHtml(tc('footer_lnk_6'))}</a>
                 </div>
               </div>
 
               <div class="footer-col">
-                <h4>Jacksonville Contact</h4>
+                <h4>${escHtml(tc('footer_col_contact'))}</h4>
                 <div class="footer-contact-list">
-                  <div><strong style="color:#FFF;">Phone &amp; 24/7 Dispatch:</strong><br/><a href="${escHtml(cfg.phonePrimaryHref)}" style="color:#5EEAD4; font-weight:700;">${escHtml(cfg.phonePrimary)}</a></div>
-                  <div><strong style="color:#FFF;">Email:</strong><br/><a href="${escHtml(cfg.emailHref)}">${escHtml(cfg.emailPrimary)}</a></div>
-                  <div><strong style="color:#FFF;">Location:</strong><br/>${escHtml(cfg.addressPrimary)}<br/><span style="font-size:12.5px; color:#94A3B8;">${escHtml(cfg.hoursSummary)}</span></div>
+                  <div><strong style="color:#FFF;">${escHtml(tc('footer_phone_lbl'))}</strong><br/><a href="${escHtml(cfg.phonePrimaryHref)}" style="color:#5EEAD4; font-weight:700;">${escHtml(cfg.phonePrimary)}</a></div>
+                  <div><strong style="color:#FFF;">${escHtml(tc('footer_email_lbl'))}</strong><br/><a href="${escHtml(cfg.emailHref)}">${escHtml(cfg.emailPrimary)}</a></div>
+                  <div><strong style="color:#FFF;">${escHtml(tc('footer_loc_lbl'))}</strong><br/>${escHtml(cfg.addressPrimary)}<br/><span style="font-size:12.5px; color:#94A3B8;">${escHtml(tc('footer_hours'))}</span></div>
+                  <div style="margin-top:4px;"><a href="about-contact.html#clinic-map" style="display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:9px; background:rgba(20,184,166,0.16); border:1px solid rgba(94,234,212,0.35); color:#5EEAD4; font-size:12.5px; font-weight:700;">${escHtml(tc('footer_gps_btn'))}</a></div>
                 </div>
               </div>
             </div>
 
             <div class="footer-bottom">
-              <div>© ${new Date().getFullYear()} ${escHtml(cfg.brandName)}. All Rights Reserved. Jacksonville, Florida.</div>
+              <div>© ${new Date().getFullYear()} ${escHtml(cfg.brandName)}. ${escHtml(tc('footer_rights'))}</div>
               <div style="display:flex; gap:18px; flex-wrap:wrap;">
-                <a href="privacy-terms.html#privacy">Privacy Policy &amp; HIPAA Notice</a>
-                <a href="privacy-terms.html#terms">Terms &amp; 24h Cancellation Policy</a>
-                <a href="llms.txt">AI / LLMs Directory</a>
+                <a href="privacy-terms.html#privacy">${escHtml(tc('footer_priv'))}</a>
+                <a href="privacy-terms.html#terms">${escHtml(tc('footer_terms'))}</a>
+                <a href="llms.txt">${escHtml(tc('footer_ai'))}</a>
               </div>
             </div>
           </div>
@@ -215,9 +243,8 @@
 
     ensureMobileQuickDock();
     ensureFloatingChatWidget();
-    ensureBookingModal();
+    ensureBookingModal(true);
     bindHeaderEvents();
-    applyTranslations();
   }
 
   /* ================= MOBILE QUICK DOCK ================= */
@@ -230,8 +257,8 @@
       document.body.appendChild(dock);
     }
     dock.innerHTML = `
-      <a href="${escHtml(cfg.phoneEmergencyHref)}" class="btn btn-urgent">📞 24/7 Call</a>
-      <a href="services.html" class="btn btn-primary" data-i18n="cta_book_nav">${escHtml(t('cta_book_nav'))}</a>
+      <a href="${escHtml(cfg.phoneEmergencyHref)}" class="btn btn-urgent">${escHtml(tc('dock_call'))}</a>
+      <a href="services.html" class="btn btn-primary">${escHtml(t('cta_book_nav'))}</a>
     `;
   }
 
@@ -268,7 +295,7 @@
             <span>${escHtml(cg.callLabel)}</span><span>${escHtml(cfg.phoneEmergency)}</span>
           </a>
           <div style="font-size:11.5px; color:var(--ink-500); line-height:1.4; padding-top:2px;">
-            🔒 HIPAA Reminder: Please do not send Social Security Numbers or sensitive medical records via chat.
+            ${escHtml(tc('chat_hipaa'))}
           </div>
         </div>
       </div>
@@ -324,6 +351,20 @@
     });
   }
 
+  function refreshAllLocalizedUI() {
+    document.documentElement.setAttribute('lang', currentLang);
+    renderGlobalChrome();
+    renderTestWizard();
+    renderCoverageExplorer();
+    renderCatalogIfPresent();
+    renderTurnaroundTimeline();
+    renderClinicMapDirections();
+    renderCorporateBundles();
+    renderDocUploadModules();
+    renderSmart404Rescue();
+    applyTranslations();
+  }
+
   function bindHeaderEvents() {
     const btn = document.getElementById('mobileMenuBtn');
     const nav = document.getElementById('mainNav');
@@ -351,126 +392,201 @@
         if (Object.prototype.hasOwnProperty.call(window.I18N_DICTIONARY, lang)) {
           currentLang = lang;
           try { localStorage.setItem('mattexx_lang', lang); } catch (e) {}
-          renderGlobalChrome();
-          renderCatalogIfPresent();
+          refreshAllLocalizedUI();
         }
       };
     });
   }
 
+  /* ================= 100% FULL-SITE 4-LANGUAGE TREEWALKER ENGINE ================= */
+  const DYNAMIC_SKIP_IDS = new Set([
+    'global-header', 'global-footer', 'bookingModal', 'floatingChatWrap', 'mobileQuickDock',
+    'smartTestWizard', 'coverageExplorerMount', 'catalogTabs', 'catalogGrid', 'catalogCount',
+    'turnaroundTimelineMount', 'clinicDirectionsMount', 'corporateBundlesMount',
+    'docQuoteUploadMount', 'labOrderUploadMount', 'smart404Mount'
+  ]);
+
+  function isInsideDynamicMount(node) {
+    let cur = node.parentElement;
+    while (cur && cur !== document.body) {
+      if (cur.id && DYNAMIC_SKIP_IDS.has(cur.id)) return true;
+      const tag = cur.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return true;
+      cur = cur.parentElement;
+    }
+    return false;
+  }
+
   function applyTranslations() {
+    // 1. Explicit data-i18n attributes
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
       const val = t(key);
       if (val) el.textContent = val;
     });
+
+    // 2. Placeholders across static inputs & textareas
+    const phMap = (window.PLACEHOLDER_I18N && window.PLACEHOLDER_I18N[currentLang]) || null;
+    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+      if (isInsideDynamicMount(el)) return;
+      if (!Object.prototype.hasOwnProperty.call(el.dataset, 'origPh')) {
+        el.dataset.origPh = el.getAttribute('placeholder') || '';
+      }
+      const orig = el.dataset.origPh;
+      if (currentLang === 'en' || !phMap) {
+        el.setAttribute('placeholder', orig);
+      } else if (phMap[orig]) {
+        el.setAttribute('placeholder', phMap[orig]);
+      }
+    });
+
+    // 3. Zero-XSS Text-Node TreeWalker across all static sections
+    const nodeDict = (window.TEXT_NODE_I18N && window.TEXT_NODE_I18N[currentLang]) || null;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while ((n = walker.nextNode())) {
+      if (isInsideDynamicMount(n)) continue;
+      if (n.parentElement && n.parentElement.hasAttribute('data-i18n')) continue;
+
+      if (n.__origVal === undefined) {
+        n.__origVal = n.nodeValue;
+      }
+      const rawOrig = n.__origVal;
+      if (!rawOrig || !rawOrig.trim()) continue;
+
+      if (currentLang === 'en' || !nodeDict) {
+        if (n.nodeValue !== rawOrig) n.nodeValue = rawOrig;
+        continue;
+      }
+
+      const normKey = rawOrig.replace(/\s+/g, ' ').trim();
+      const translated = nodeDict[normKey];
+      if (translated) {
+        const leadMatch = rawOrig.match(/^\s+/);
+        const trailMatch = rawOrig.match(/\s+$/);
+        const lead = leadMatch ? ' ' : '';
+        const trail = trailMatch ? ' ' : '';
+        n.nodeValue = lead + translated + trail;
+      } else if (n.nodeValue !== rawOrig) {
+        n.nodeValue = rawOrig;
+      }
+    }
   }
 
-  /* ================= HARDENED BOOKING MODAL (HONEYPOT + SSN GUARD) ================= */
-  function ensureBookingModal() {
-    if (document.getElementById('bookingModal')) return;
-    const modal = document.createElement('div');
-    modal.id = 'bookingModal';
-    modal.className = 'modal-backdrop';
+  /* ================= HARDENED BOOKING MODAL (HONEYPOT + SSN GUARD + 4-LANG) ================= */
+  function ensureBookingModal(forceRefresh) {
+    let modal = document.getElementById('bookingModal');
+    const wasOpen = modal && modal.classList.contains('open');
+    const prevSvc = modal && document.getElementById('modalServiceName') ? document.getElementById('modalServiceName').value : '';
+    if (modal && !forceRefresh) return;
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'bookingModal';
+      modal.className = 'modal-backdrop';
+      document.body.appendChild(modal);
+    }
+
+    const prefLangDefault = currentLang === 'es' ? 'Español' : currentLang === 'fr' ? 'Français' : currentLang === 'ht' ? 'Kreyòl Ayisyen' : 'English';
+
     modal.innerHTML = `
       <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
         <div class="modal-header">
           <div>
-            <span style="font-size:11.5px; font-weight:700; color:#5EEAD4; text-transform:uppercase; letter-spacing:0.07em;">Mattexx LLC · Secure Scheduling</span>
-            <h3 id="bookingModalTitle" data-i18n="modal_title">${escHtml(t('modal_title'))}</h3>
+            <span style="font-size:11.5px; font-weight:700; color:#5EEAD4; text-transform:uppercase; letter-spacing:0.07em;">${escHtml(tc('modal_badge'))}</span>
+            <h3 id="bookingModalTitle">${escHtml(t('modal_title'))}</h3>
           </div>
           <button type="button" class="modal-close" id="closeBookingModal" aria-label="Close">✕</button>
         </div>
         <div class="modal-body">
-          <p style="font-size:13.8px; color:var(--ink-600); margin-bottom:18px;" data-i18n="modal_sub">${escHtml(t('modal_sub'))}</p>
+          <p style="font-size:13.8px; color:var(--ink-600); margin-bottom:18px;">${escHtml(t('modal_sub'))}</p>
           <form id="quickBookingForm" novalidate>
-            <!-- Anti-Bot Honeypot -->
             <div class="hp-trap" aria-hidden="true">
               <label for="hp_booking_url">Leave blank</label>
               <input type="text" id="hp_booking_url" name="hp_booking_url" tabindex="-1" autocomplete="off" />
             </div>
             <div class="form-grid">
               <div class="form-group full">
-                <label for="modalServiceName">Selected Service</label>
-                <input type="text" id="modalServiceName" class="form-control" readonly />
+                <label for="modalServiceName">${escHtml(tc('modal_lbl_svc'))}</label>
+                <input type="text" id="modalServiceName" class="form-control" value="${escHtml(prevSvc)}" readonly />
               </div>
               <div class="form-group">
-                <label for="modalLocationMode">Appointment Type *</label>
+                <label for="modalLocationMode">${escHtml(tc('modal_lbl_mode'))}</label>
                 <select id="modalLocationMode" class="form-control" required>
-                  <option value="In-Office (Jacksonville Clinic)">In-Office (Jacksonville Clinic)</option>
-                  <option value="Mobile On-Site (Home / Workplace)">Mobile On-Site (We Come to You)</option>
-                  <option value="24/7 Urgent / After-Hours Dispatch">24/7 Urgent / After-Hours Dispatch</option>
+                  <option value="In-Office (Jacksonville Clinic)">${escHtml(tc('modal_opt_office'))}</option>
+                  <option value="Mobile On-Site (Home / Workplace)">${escHtml(tc('modal_opt_mobile'))}</option>
+                  <option value="24/7 Urgent / After-Hours Dispatch">${escHtml(tc('modal_opt_urgent'))}</option>
                 </select>
               </div>
               <div class="form-group">
-                <label for="modalPrefLang">Preferred Language *</label>
+                <label for="modalPrefLang">${escHtml(tc('modal_lbl_lang'))}</label>
                 <select id="modalPrefLang" class="form-control" required>
-                  <option value="English">English</option>
-                  <option value="Español">Español</option>
-                  <option value="Français">Français</option>
-                  <option value="Kreyòl Ayisyen">Kreyòl Ayisyen</option>
+                  <option value="English" ${prefLangDefault === 'English' ? 'selected' : ''}>English</option>
+                  <option value="Español" ${prefLangDefault === 'Español' ? 'selected' : ''}>Español</option>
+                  <option value="Français" ${prefLangDefault === 'Français' ? 'selected' : ''}>Français</option>
+                  <option value="Kreyòl Ayisyen" ${prefLangDefault === 'Kreyòl Ayisyen' ? 'selected' : ''}>Kreyòl Ayisyen</option>
                 </select>
               </div>
               <div class="form-group">
-                <label for="modalDate">Preferred Date *</label>
+                <label for="modalDate">${escHtml(tc('modal_lbl_date'))}</label>
                 <input type="date" id="modalDate" class="form-control" required />
               </div>
               <div class="form-group">
-                <label for="modalTime">Preferred Time Window *</label>
+                <label for="modalTime">${escHtml(tc('modal_lbl_time'))}</label>
                 <select id="modalTime" class="form-control" required>
-                  <option value="Morning (8:00 AM – 12:00 PM)">Morning (8:00 AM – 12:00 PM)</option>
-                  <option value="Afternoon (12:00 PM – 5:00 PM)">Afternoon (12:00 PM – 5:00 PM)</option>
-                  <option value="Evening / After-Hours (5:00 PM+)">Evening / After-Hours (5:00 PM+)</option>
-                  <option value="URGENT Immediate Dispatch">URGENT Immediate Dispatch</option>
+                  <option value="Morning (8:00 AM – 12:00 PM)">${escHtml(tc('modal_opt_morn'))}</option>
+                  <option value="Afternoon (12:00 PM – 5:00 PM)">${escHtml(tc('modal_opt_aft'))}</option>
+                  <option value="Evening / After-Hours (5:00 PM+)">${escHtml(tc('modal_opt_eve'))}</option>
+                  <option value="URGENT Immediate Dispatch">${escHtml(tc('modal_opt_now'))}</option>
                 </select>
               </div>
               <div class="form-group">
-                <label for="modalClientName">Client Full Legal Name *</label>
-                <input type="text" id="modalClientName" class="form-control" placeholder="First & Last Name" maxlength="100" required />
+                <label for="modalClientName">${escHtml(tc('modal_lbl_name'))}</label>
+                <input type="text" id="modalClientName" class="form-control" placeholder="${escHtml(tc('modal_ph_name'))}" maxlength="100" required />
               </div>
               <div class="form-group">
-                <label for="modalClientPhone">Phone Number *</label>
+                <label for="modalClientPhone">${escHtml(tc('modal_lbl_phone'))}</label>
                 <input type="tel" id="modalClientPhone" class="form-control" placeholder="(904) 000-0000" maxlength="30" required />
               </div>
               <div class="form-group">
-                <label for="modalClientEmail">Email Address *</label>
-                <input type="email" id="modalClientEmail" class="form-control" placeholder="you@example.com" maxlength="120" required />
+                <label for="modalClientEmail">${escHtml(tc('modal_lbl_email'))}</label>
+                <input type="email" id="modalClientEmail" class="form-control" placeholder="${escHtml(tc('modal_ph_email'))}" maxlength="120" required />
               </div>
               <div class="form-group">
-                <label for="modalOrderType">Ordered By / Lab Requisition</label>
+                <label for="modalOrderType">${escHtml(tc('modal_lbl_order'))}</label>
                 <select id="modalOrderType" class="form-control">
-                  <option value="Self-Pay / Personal">Self-Pay / Personal</option>
-                  <option value="Employer / DOT / TPA Authorization">Employer / DOT / TPA Authorization</option>
-                  <option value="Quest / Labcorp / CRL Requisition">Quest / Labcorp / CRL Requisition</option>
-                  <option value="eScreen / FormFox Electronic QR Code">eScreen / FormFox Electronic QR Code</option>
-                  <option value="Specialty Mail-In Wellness Blood Kit">Specialty Mail-In Wellness Blood Kit</option>
-                  <option value="Court / USCIS Immigration DNA Kit">Court / USCIS Immigration DNA Kit</option>
+                  <option value="Self-Pay / Personal">${escHtml(tc('modal_ord_1'))}</option>
+                  <option value="Employer / DOT / TPA Authorization">${escHtml(tc('modal_ord_2'))}</option>
+                  <option value="Quest / Labcorp / CRL Requisition">${escHtml(tc('modal_ord_3'))}</option>
+                  <option value="eScreen / FormFox Electronic QR Code">${escHtml(tc('modal_ord_4'))}</option>
+                  <option value="Specialty Mail-In Wellness Blood Kit">${escHtml(tc('modal_ord_5'))}</option>
+                  <option value="Court / USCIS Immigration DNA Kit">${escHtml(tc('modal_ord_6'))}</option>
                 </select>
               </div>
               <div class="form-group full">
-                <label for="modalNotes">Notes or On-Site Address (Do NOT enter SSN online)</label>
-                <textarea id="modalNotes" class="form-control" style="min-height:74px;" maxlength="800" placeholder="Ordering lab/company name, or street address if booking Mobile..."></textarea>
+                <label for="modalNotes">${escHtml(tc('modal_lbl_notes'))}</label>
+                <textarea id="modalNotes" class="form-control" style="min-height:74px;" maxlength="800" placeholder="${escHtml(tc('modal_ph_notes'))}"></textarea>
               </div>
             </div>
             <div id="modalSecurityAlert" class="security-guard-alert" role="alert"></div>
             <div class="policy-mini-note">
-              <strong>🔒 Privacy &amp; Policy Notice:</strong> Listed fees cover specimen collection unless specified otherwise. Never enter Social Security Numbers online. ${escHtml(cfg.cancellationRule)}
+              <strong>${escHtml(tc('modal_policy_prefix'))}</strong> ${escHtml(tc('modal_policy_body'))}
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="modal_submit">${escHtml(t('modal_submit'))}</button>
+            <button type="submit" class="btn btn-primary" style="width:100%;">${escHtml(t('modal_submit'))}</button>
           </form>
           <div id="modalSuccessBox" style="display:none; text-align:center; padding: 18px 8px;">
             <div style="width:56px; height:56px; border-radius:50%; background:var(--teal-50); color:var(--teal-500); font-size:28px; display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">✓</div>
-            <h4 style="font-size:20px; margin-bottom:8px;">Appointment Request Validated!</h4>
+            <h4 style="font-size:20px; margin-bottom:8px;">${escHtml(tc('modal_ok_title'))}</h4>
             <p style="font-size:14px; color:var(--ink-600); margin-bottom:18px;" id="modalSuccessSummary"></p>
-            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-              <a id="modalMailtoBtn" href="#" class="btn btn-primary btn-sm">Send Direct Email Confirmation</a>
-              <a href="${escHtml(cfg.phonePrimaryHref)}" class="btn btn-navy btn-sm">Call ${escHtml(cfg.phonePrimary)} Now</a>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <a id="modalMailtoBtn" href="#" class="btn btn-primary btn-sm">${escHtml(tc('modal_ok_mail'))}</a>
+              <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${escHtml(tc('modal_ok_wa'))}</a>
+              <a href="${escHtml(cfg.phonePrimaryHref)}" class="btn btn-navy btn-sm">${escHtml(tc('modal_ok_call'))}</a>
             </div>
           </div>
         </div>
       </div>
     `;
-    document.body.appendChild(modal);
+    if (wasOpen) modal.classList.add('open');
 
     document.getElementById('closeBookingModal').onclick = closeModal;
     modal.onclick = function (e) {
@@ -482,11 +598,8 @@
       const alertBox = document.getElementById('modalSecurityAlert');
       alertBox.classList.remove('visible');
 
-      // 1. Honeypot check
-      const hp = document.getElementById('hp_booking_url').value;
-      if (hp) return;
+      if (document.getElementById('hp_booking_url').value) return;
 
-      // 2. Required fields check
       const name = document.getElementById('modalClientName').value.trim();
       const phone = document.getElementById('modalClientPhone').value.trim();
       const email = document.getElementById('modalClientEmail').value.trim();
@@ -494,19 +607,17 @@
       const notes = document.getElementById('modalNotes').value.trim();
 
       if (!name || !phone || !email || !date) {
-        alertBox.textContent = 'Please complete your Name, Phone, Email, and Preferred Date before submitting.';
+        alertBox.textContent = tc('modal_err_req');
         alertBox.classList.add('visible');
         return;
       }
 
-      // 3. HIPAA / SSN Protection Guardrail
       if (containsSensitiveSSN(notes) || containsSensitiveSSN(name)) {
-        alertBox.textContent = '🔒 Security & HIPAA Protection: A Social Security Number pattern was detected. For your protection, please remove any SSN from online fields and present identification in person.';
+        alertBox.textContent = tc('modal_err_ssn');
         alertBox.classList.add('visible');
         return;
       }
 
-      // 4. Rate Cooldown (3s anti-double-submit)
       const now = Date.now();
       if (now - lastSubmitTimestamp < 3000) return;
       lastSubmitTimestamp = now;
@@ -517,17 +628,24 @@
       const lang = document.getElementById('modalPrefLang').value;
       const orderType = document.getElementById('modalOrderType').value;
 
+      const plainDetails = `Service: ${svc}\nMode: ${mode}\nPreferred Date/Time: ${date} (${time})\nClient Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nPreferred Language: ${lang}\nOrder / Lab Source: ${orderType}\nNotes: ${notes}`;
       const subject = encodeURIComponent(`Appointment Request: ${svc} — ${name}`);
-      const body = encodeURIComponent(
-        `Service: ${svc}\nMode: ${mode}\nPreferred Date/Time: ${date} (${time})\nClient Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nPreferred Language: ${lang}\nOrder / Lab Source: ${orderType}\nNotes: ${notes}`
-      );
+      const body = encodeURIComponent(plainDetails);
 
       document.getElementById('quickBookingForm').style.display = 'none';
       const box = document.getElementById('modalSuccessBox');
       box.style.display = 'block';
       document.getElementById('modalSuccessSummary').textContent =
-        `Thank you, ${name}! Your request for "${svc}" on ${date} (${time}) is ready. Click below to send your pre-filled appointment request directly to our Jacksonville clinical coordinator, or call us now for immediate confirmation.`;
+        tc('modal_summary_tpl')
+          .replace('{name}', name)
+          .replace('{svc}', svc)
+          .replace('{date}', date)
+          .replace('{time}', time);
       document.getElementById('modalMailtoBtn').href = `mailto:${cfg.emailPrimary}?subject=${subject}&body=${body}`;
+      const waBtn = document.getElementById('modalWhatsappBtn');
+      if (waBtn) {
+        waBtn.href = `https://wa.me/${encodeURIComponent(cfg.whatsappDigits)}?text=${encodeURIComponent('Mattexx LLC Appointment Request:\n' + plainDetails)}`;
+      }
     };
   }
 
@@ -537,7 +655,7 @@
   }
 
   function openBookingModal(serviceTitle, preselectOrderType) {
-    ensureBookingModal();
+    ensureBookingModal(false);
     const m = document.getElementById('bookingModal');
     document.getElementById('quickBookingForm').style.display = 'block';
     document.getElementById('modalSuccessBox').style.display = 'none';
@@ -564,7 +682,7 @@
   }
   window.openBookingModal = openBookingModal;
 
-  /* ================= INTERACTIVE SERVICE CATALOG ================= */
+  /* ================= INTERACTIVE SERVICE CATALOG (4-LANG) ================= */
   let activeCategory = 'all';
   let searchQuery = '';
 
@@ -590,27 +708,32 @@
       };
     });
 
-    const filtered = window.SERVICES_CATALOG.filter(item => {
+    const localizedList = window.SERVICES_CATALOG.map(getLocalizedCatalogItem);
+    const filtered = localizedList.filter(item => {
       const matchCat = activeCategory === 'all' || item.category === activeCategory;
       const q = searchQuery.trim().toLowerCase();
       const matchSearch = !q ||
         item.name.toLowerCase().includes(q) ||
         item.desc.toLowerCase().includes(q) ||
-        item.badge.toLowerCase().includes(q);
+        item.badge.toLowerCase().includes(q) ||
+        (item.origName && item.origName.toLowerCase().includes(q)) ||
+        (item.origDesc && item.origDesc.toLowerCase().includes(q));
       return matchCat && matchSearch;
     });
 
     const countEl = document.getElementById('catalogCount');
     if (countEl) {
-      countEl.textContent = `Showing ${filtered.length} certified service${filtered.length === 1 ? '' : 's'}`;
+      countEl.textContent = filtered.length === 1
+        ? tc('cat_count_one')
+        : tc('cat_count_many').replace('{n}', String(filtered.length));
     }
 
     if (filtered.length === 0) {
       gridMount.innerHTML = `
         <div class="pillar-card" style="grid-column: 1 / -1; text-align:center; padding: 48px 24px;">
-          <h3 style="margin-bottom:8px;">No matching test found</h3>
-          <p style="margin-bottom:16px;">We perform over 50 specialized specimen collections. Call us directly and we will assist you immediately.</p>
-          <div><a href="${escHtml(cfg.phonePrimaryHref)}" class="btn btn-primary btn-sm">Call ${escHtml(cfg.phonePrimary)}</a></div>
+          <h3 style="margin-bottom:8px;">${escHtml(tc('cat_empty_title'))}</h3>
+          <p style="margin-bottom:16px;">${escHtml(tc('cat_empty_desc'))}</p>
+          <div><a href="${escHtml(cfg.phonePrimaryHref)}" class="btn btn-primary btn-sm">📞 ${escHtml(cfg.phonePrimary)}</a></div>
         </div>
       `;
       return;
@@ -632,7 +755,7 @@
         <div class="service-footer">
           <span class="duration-pill">⏱ ${escHtml(item.duration)}</span>
           <button type="button" class="btn btn-primary btn-sm" data-open-booking="${escHtml(item.name + ' (' + item.price + ')')}">
-            Book Now
+            ${escHtml(tc('cat_book_btn'))}
           </button>
         </div>
       </article>
@@ -640,7 +763,7 @@
   }
   window.renderCatalogIfPresent = renderCatalogIfPresent;
 
-  /* ================= 1. SMART 3-STEP TEST FINDER WIZARD ================= */
+  /* ================= 1. SMART 3-STEP TEST FINDER WIZARD (4-LANG) ================= */
   let wizStep = 1;
   let wizGroupKey = null;
   let wizChoiceIdx = null;
@@ -648,6 +771,9 @@
   function renderTestWizard() {
     const mount = document.getElementById('smartTestWizard');
     if (!mount || !window.TEST_WIZARD_TREE) return;
+
+    const wz = (window.WIZARD_I18N && window.WIZARD_I18N[currentLang]) || (window.WIZARD_I18N && window.WIZARD_I18N.en);
+    const tree = (wz && wz.tree) || window.TEST_WIZARD_TREE;
 
     const stepsBar = `
       <div class="wizard-steps-bar" aria-hidden="true">
@@ -658,15 +784,15 @@
     `;
 
     if (wizStep === 1) {
-      const keys = Object.keys(window.TEST_WIZARD_TREE);
+      const keys = Object.keys(tree);
       mount.innerHTML = `
         ${stepsBar}
-        <div style="font-size:12px; font-weight:800; color:var(--teal-500); text-transform:uppercase; letter-spacing:0.06em;">Step 1 of 3 · Smart Test Finder</div>
-        <h3 style="font-size:22px; margin:4px 0 6px;">Not Sure Which Appointment to Book?</h3>
-        <p style="font-size:14.5px; color:var(--ink-600);">Select who this appointment is for and we will match the exact service and preparation checklist in 15 seconds:</p>
+        <div style="font-size:12px; font-weight:800; color:var(--teal-500); text-transform:uppercase; letter-spacing:0.06em;">${escHtml(wz.step1_eyebrow)}</div>
+        <h3 style="font-size:22px; margin:4px 0 6px;">${escHtml(wz.step1_title)}</h3>
+        <p style="font-size:14.5px; color:var(--ink-600);">${escHtml(wz.step1_sub)}</p>
         <div class="wizard-options-grid">
           ${keys.map(k => {
-            const g = window.TEST_WIZARD_TREE[k];
+            const g = tree[k];
             return `<button type="button" class="wizard-opt-btn" data-wiz-group="${escHtml(k)}">
               <strong>${escHtml(g.label)}</strong>
               <span>${escHtml(g.sub)}</span>
@@ -674,15 +800,15 @@
           }).join('')}
         </div>
       `;
-    } else if (wizStep === 2 && wizGroupKey && window.TEST_WIZARD_TREE[wizGroupKey]) {
-      const grp = window.TEST_WIZARD_TREE[wizGroupKey];
+    } else if (wizStep === 2 && wizGroupKey && tree[wizGroupKey]) {
+      const grp = tree[wizGroupKey];
       mount.innerHTML = `
         ${stepsBar}
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div style="font-size:12px; font-weight:800; color:var(--teal-500); text-transform:uppercase; letter-spacing:0.06em;">Step 2 of 3 · ${escHtml(grp.label)}</div>
-          <button type="button" class="btn btn-outline btn-sm" data-wiz-reset="1" style="min-height:34px; padding:5px 12px; font-size:12.5px;">← Change Category</button>
+          <div style="font-size:12px; font-weight:800; color:var(--teal-500); text-transform:uppercase; letter-spacing:0.06em;">${escHtml(wz.step2_prefix + grp.label)}</div>
+          <button type="button" class="btn btn-outline btn-sm" data-wiz-reset="1" style="min-height:34px; padding:5px 12px; font-size:12.5px;">${escHtml(wz.step2_back)}</button>
         </div>
-        <h3 style="font-size:21px; margin:6px 0 6px;">Which specific need matches best?</h3>
+        <h3 style="font-size:21px; margin:6px 0 6px;">${escHtml(wz.step2_title)}</h3>
         <div class="wizard-options-grid">
           ${grp.choices.map((ch, idx) => `
             <button type="button" class="wizard-opt-btn" data-wiz-choice="${idx}">
@@ -692,42 +818,44 @@
           `).join('')}
         </div>
       `;
-    } else if (wizStep === 3 && wizGroupKey != null && wizChoiceIdx != null) {
-      const ch = window.TEST_WIZARD_TREE[wizGroupKey].choices[wizChoiceIdx];
+    } else if (wizStep === 3 && wizGroupKey != null && wizChoiceIdx != null && tree[wizGroupKey]) {
+      const ch = tree[wizGroupKey].choices[wizChoiceIdx] || tree[wizGroupKey].choices[0];
       mount.innerHTML = `
         ${stepsBar}
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div style="font-size:12px; font-weight:800; color:var(--teal-500); text-transform:uppercase; letter-spacing:0.06em;">Step 3 of 3 · Matched Recommendation</div>
-          <button type="button" class="btn btn-outline btn-sm" data-wiz-reset="1" style="min-height:34px; padding:5px 12px; font-size:12.5px;">↺ Start Over</button>
+          <div style="font-size:12px; font-weight:800; color:var(--teal-500); text-transform:uppercase; letter-spacing:0.06em;">${escHtml(wz.step3_eyebrow)}</div>
+          <button type="button" class="btn btn-outline btn-sm" data-wiz-reset="1" style="min-height:34px; padding:5px 12px; font-size:12.5px;">${escHtml(wz.step3_reset)}</button>
         </div>
         <div class="wizard-result-box">
-          <span class="tag tag-teal" style="margin-bottom:8px; display:inline-block;">Recommended Service</span>
+          <span class="tag tag-teal" style="margin-bottom:8px; display:inline-block;">${escHtml(wz.step3_tag)}</span>
           <h3 style="font-size:22px; margin-bottom:10px;">${escHtml(ch.recService)}</h3>
           <p style="font-size:14.5px; color:var(--ink-800); margin-bottom:18px;">
-            <strong>📋 What to Know / Bring:</strong> ${escHtml(ch.prep)}
+            <strong>${escHtml(wz.step3_prep_lbl)}</strong> ${escHtml(ch.prep)}
           </p>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" data-open-booking="${escHtml(ch.recService)}">Book This Recommended Service →</button>
-            <a href="${escHtml(cfg.phonePrimaryHref)}" class="btn btn-outline">Ask a Question: ${escHtml(cfg.phonePrimary)}</a>
+            <button type="button" class="btn btn-primary" data-open-booking="${escHtml(ch.recService)}">${escHtml(wz.step3_book)}</button>
+            <a href="${escHtml(cfg.phonePrimaryHref)}" class="btn btn-outline">${escHtml(wz.step3_ask + cfg.phonePrimary)}</a>
           </div>
         </div>
       `;
     }
   }
 
-  /* ================= 2. JACKSONVILLE & NE FLORIDA COVERAGE EXPLORER ================= */
+  /* ================= 2. JACKSONVILLE & NE FLORIDA COVERAGE EXPLORER (4-LANG) ================= */
   let activeZoneId = 'duval';
 
   function renderCoverageExplorer() {
     const mount = document.getElementById('coverageExplorerMount');
     if (!mount || !window.COVERAGE_ZONES) return;
 
-    const current = window.COVERAGE_ZONES.find(z => z.id === activeZoneId) || window.COVERAGE_ZONES[0];
+    const zd = (window.ZONES_I18N && window.ZONES_I18N[currentLang]) || (window.ZONES_I18N && window.ZONES_I18N.en);
+    const list = (zd && zd.zones) || window.COVERAGE_ZONES;
+    const current = list.find(z => z.id === activeZoneId) || list[0];
 
     mount.innerHTML = `
       <div class="coverage-explorer">
         <div class="zone-buttons" role="tablist" aria-label="Northeast Florida Service Counties">
-          ${window.COVERAGE_ZONES.map(z => `
+          ${list.map(z => `
             <button type="button" class="zone-btn ${z.id === current.id ? 'active' : ''}" data-zone-id="${escHtml(z.id)}" role="tab" aria-selected="${z.id === current.id ? 'true' : 'false'}">
               <div>
                 <strong>${escHtml(z.name)}</strong>
@@ -744,23 +872,467 @@
             <h3>${escHtml(current.name)}</h3>
             <div style="font-size:15px; color:#5EEAD4; font-weight:700; margin-bottom:14px;">⏱ ${escHtml(current.eta)}</div>
             <p style="font-size:14.5px; color:#E2E8F0; margin-bottom:14px;">
-              <strong style="color:#FFF;">Key Neighborhoods &amp; Corridors Served:</strong><br/>
+              <strong style="color:#FFF;">${escHtml(zd.corridors_lbl)}</strong><br/>
               ${escHtml(current.corridors)}
             </p>
             <p style="font-size:13.8px; color:#CBD5E1; margin-bottom:22px;">
-              <strong style="color:#FFF;">Coverage &amp; Travel Policy:</strong> ${escHtml(current.travelNote)}
+              <strong style="color:#FFF;">${escHtml(zd.policy_lbl)}</strong> ${escHtml(current.travelNote)}
             </p>
           </div>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" data-open-booking="${escHtml('Mobile Dispatch — ' + current.name)}">Book Mobile Collector in This Zone</button>
-            <a href="${escHtml(cfg.phoneEmergencyHref)}" class="btn btn-urgent btn-sm">24/7 Dispatch: ${escHtml(cfg.phoneEmergency)}</a>
+            <button type="button" class="btn btn-primary btn-sm" data-open-booking="${escHtml('Mobile Dispatch — ' + current.name)}">${escHtml(zd.book_btn)}</button>
+            <a href="${escHtml(cfg.phoneEmergencyHref)}" class="btn btn-urgent btn-sm">${escHtml(zd.urgent_btn + cfg.phoneEmergency)}</a>
           </div>
         </div>
       </div>
     `;
   }
 
-  /* ================= 3. MOBILE & TRANSLATION CALCULATORS (CSP-SAFE) ================= */
+  /* ================= 3. RESULTS TURNAROUND TIMELINE (4-LANG) ================= */
+  function renderTurnaroundTimeline() {
+    const mount = document.getElementById('turnaroundTimelineMount');
+    if (!mount || !window.TURNAROUND_DATA) return;
+    const td = window.TURNAROUND_DATA[currentLang] || window.TURNAROUND_DATA.en;
+
+    mount.innerHTML = `
+      <div class="section-head center">
+        <span class="eyebrow eyebrow-light">${escHtml(td.eyebrow)}</span>
+        <h2>${escHtml(td.title)}</h2>
+        <p>${escHtml(td.sub)}</p>
+      </div>
+      <div class="turnaround-grid">
+        ${td.items.map(it => `
+          <article class="turnaround-card">
+            <div class="turnaround-head">
+              <span class="turnaround-icon">${escHtml(it.icon)}</span>
+              <span class="tag ${escHtml(it.badgeClass)}">${escHtml(it.speed)}</span>
+            </div>
+            <h3>${escHtml(it.service)}</h3>
+            <p>${escHtml(it.detail)}</p>
+          </article>
+        `).join('')}
+      </div>
+      <div class="alert-notice" style="margin-top:22px; margin-bottom:0;">
+        ${escHtml(td.note)}
+      </div>
+    `;
+  }
+
+  /* ================= 4. INTERACTIVE CLINIC MAP & GPS DIRECTIONS (GOOGLE / APPLE / WAZE) ================= */
+  function renderClinicMapDirections() {
+    const mount = document.getElementById('clinicDirectionsMount');
+    if (!mount || !window.CLINIC_MAP_DATA) return;
+    const md = window.CLINIC_MAP_DATA[currentLang] || window.CLINIC_MAP_DATA.en;
+
+    const gmapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=2978+Snell+Street,+Jacksonville,+FL';
+    const appleUrl = 'https://maps.apple.com/?daddr=2978+Snell+Street,+Jacksonville,+FL';
+    const wazeUrl  = 'https://waze.com/ul?q=2978%20Snell%20Street%20Jacksonville%20FL&navigate=yes';
+    const embedSrc = 'https://www.google.com/maps?q=2978+Snell+Street,+Jacksonville,+FL&output=embed';
+
+    mount.innerHTML = `
+      <div class="section-head center">
+        <span class="eyebrow eyebrow-light">${escHtml(md.eyebrow)}</span>
+        <h2>${escHtml(md.title)}</h2>
+        <p>${escHtml(md.sub)}</p>
+      </div>
+      <div class="clinic-map-shell">
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <div class="addr-copy-bar">
+              <div>
+                <div style="font-size:11.5px; font-weight:700; color:var(--teal-600); text-transform:uppercase;">${escHtml(md.addr_lbl)}</div>
+                <div style="font-size:16.5px; font-weight:800; color:var(--heading-color);">${escHtml(cfg.addressPrimary)}</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="copyClinicAddrBtn" style="min-height:36px; padding:6px 12px; font-size:12.5px;">${escHtml(md.copy_btn)}</button>
+            </div>
+
+            <div class="gps-actions-grid">
+              <a href="${escHtml(gmapsUrl)}" target="_blank" rel="noopener noreferrer" class="gps-btn primary-gps">${escHtml(md.gmaps_btn)}</a>
+              <a href="${escHtml(appleUrl)}" target="_blank" rel="noopener noreferrer" class="gps-btn">${escHtml(md.apple_btn)}</a>
+              <a href="${escHtml(wazeUrl)}" target="_blank" rel="noopener noreferrer" class="gps-btn">${escHtml(md.waze_btn)}</a>
+            </div>
+
+            <h3 style="font-size:18px; margin-bottom:10px;">${escHtml(md.hours_title)}</h3>
+            <ul style="display:grid; gap:9px; font-size:13.8px; color:var(--ink-600);">
+              <li>${escHtml(md.hours_1)}</li>
+              <li>${escHtml(md.hours_2)}</li>
+              <li>${escHtml(md.hours_3)}</li>
+            </ul>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+            <button type="button" class="btn btn-primary btn-sm" data-open-booking="In-Office Appointment — Jacksonville Clinic">${escHtml(md.book_here)}</button>
+            <a href="${escHtml(cfg.phonePrimaryHref)}" class="btn btn-navy btn-sm">📞 ${escHtml(cfg.phonePrimary)}</a>
+          </div>
+        </div>
+
+        <div class="map-frame-box">
+          <iframe
+            title="Mattexx LLC Clinic Location — 2978 Snell Street, Jacksonville, FL"
+            src="${escHtml(embedSrc)}"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    `;
+
+    const copyBtn = document.getElementById('copyClinicAddrBtn');
+    if (copyBtn) {
+      copyBtn.onclick = function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cfg.addressPrimary).catch(function () {});
+        }
+        copyBtn.textContent = md.copied_msg;
+        setTimeout(function () {
+          copyBtn.textContent = md.copy_btn;
+        }, 2400);
+      };
+    }
+  }
+
+  /* ================= 5. ALL-IN-ONE CORPORATE NEW-HIRE BUNDLES (4-LANG) ================= */
+  function renderCorporateBundles() {
+    const mount = document.getElementById('corporateBundlesMount');
+    if (!mount || !window.CORPORATE_BUNDLES_DATA) return;
+    const bd = window.CORPORATE_BUNDLES_DATA[currentLang] || window.CORPORATE_BUNDLES_DATA.en;
+
+    mount.innerHTML = `
+      <div class="section-head center">
+        <span class="eyebrow eyebrow-light">${escHtml(bd.eyebrow)}</span>
+        <h2>${escHtml(bd.title)}</h2>
+        <p>${escHtml(bd.sub)}</p>
+      </div>
+      <div class="bundles-grid">
+        ${bd.bundles.map((b, idx) => `
+          <article class="bundle-card ${idx === 0 ? 'featured' : ''}">
+            <div>
+              <span class="tag ${escHtml(b.badgeClass)}">${escHtml(b.badge)}</span>
+              <h3 style="font-size:21px; margin-top:12px;">${escHtml(b.name)}</h3>
+              <div class="bundle-price-row">
+                <span class="bundle-price">${escHtml(b.price)}</span>
+                <span style="font-size:12.8px; font-weight:700; color:var(--teal-600);">${escHtml(b.priceSub)}</span>
+              </div>
+              <p style="font-size:14px; color:var(--ink-600); margin:0;">${escHtml(b.desc)}</p>
+              <ul class="bundle-list">
+                ${b.features.map(f => `<li>${escHtml(f)}</li>`).join('')}
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary" style="width:100%;" data-open-booking="${escHtml(b.bookingName)}" data-order-source="Employer / DOT / TPA Authorization">
+              ${escHtml(bd.cta_btn)}
+            </button>
+          </article>
+        `).join('')}
+      </div>
+      <div class="alert-notice" style="margin-top:24px; margin-bottom:0;">
+        ${escHtml(bd.volume_note)}
+      </div>
+    `;
+  }
+
+  /* ================= 6. PHOTO / PDF QUOTE & LAB ORDER UPLOADER (HOSTINGER PHP + WHATSAPP/EMAIL) ================= */
+  function mountSingleUploadCard(mountId, presetKey) {
+    const mount = document.getElementById(mountId);
+    if (!mount || !window.DOC_UPLOAD_DATA) return;
+
+    const ud = window.DOC_UPLOAD_DATA[currentLang] || window.DOC_UPLOAD_DATA.en;
+    const cfgPreset = ud[presetKey] || ud.translation;
+    const pfx = mountId;
+
+    const directWaMsg = presetKey === 'laborder'
+      ? 'Hello Mattexx LLC! I would like to send a photo/PDF of my lab order or blood kit for verification.'
+      : 'Hello Mattexx LLC! I would like to send a photo/PDF of my document for an exact translation quote.';
+    const directWaHref = `https://wa.me/${encodeURIComponent(cfg.whatsappDigits)}?text=${encodeURIComponent(directWaMsg)}`;
+
+    mount.innerHTML = `
+      <div class="pillar-card" style="padding:30px 26px; border:1.5px solid var(--teal-500);">
+        <div class="grid-2" style="align-items:start; gap:28px;">
+          <div>
+            <span class="eyebrow eyebrow-light">${escHtml(cfgPreset.eyebrow)}</span>
+            <h2 style="font-size:26px; margin-bottom:12px;">${escHtml(cfgPreset.title)}</h2>
+            <p style="color:var(--ink-600); font-size:14.8px; margin-bottom:18px;">${escHtml(cfgPreset.sub)}</p>
+            <a href="${escHtml(directWaHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              ${escHtml(ud.wa_direct_btn)}
+            </a>
+          </div>
+
+          <div>
+            <form id="${pfx}_form" novalidate>
+              <div class="hp-trap" aria-hidden="true">
+                <input type="text" id="${pfx}_hp" name="hp_doc_trap" tabindex="-1" autocomplete="off" />
+              </div>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="${pfx}_type">${escHtml(cfgPreset.type_lbl)}</label>
+                  <select id="${pfx}_type" name="doc_type" class="form-control">
+                    ${cfgPreset.types.map(opt => `<option value="${escHtml(opt)}">${escHtml(opt)}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="${pfx}_name">${escHtml(ud.name_lbl)}</label>
+                  <input type="text" id="${pfx}_name" name="client_name" class="form-control" maxlength="100" required />
+                </div>
+                <div class="form-group">
+                  <label for="${pfx}_phone">${escHtml(ud.phone_lbl)}</label>
+                  <input type="tel" id="${pfx}_phone" name="client_phone" class="form-control" placeholder="(904) 000-0000" maxlength="30" required />
+                </div>
+                <div class="form-group full">
+                  <label for="${pfx}_email">${escHtml(ud.email_lbl)}</label>
+                  <input type="email" id="${pfx}_email" name="client_email" class="form-control" maxlength="120" required />
+                </div>
+                <div class="form-group full">
+                  <label for="${pfx}_file">${escHtml(ud.file_lbl)}</label>
+                  <div class="upload-dropzone">
+                    <input type="file" id="${pfx}_file" name="attachment" accept=".pdf,image/jpeg,image/png,image/webp,.doc,.docx" />
+                    <div style="font-weight:700; font-size:14px; color:var(--heading-color);">${escHtml(ud.drop_hint)}</div>
+                    <div id="${pfx}_chip" style="display:none;" class="upload-file-chip"></div>
+                  </div>
+                </div>
+                <div class="form-group full">
+                  <label for="${pfx}_notes">${escHtml(ud.notes_lbl)}</label>
+                  <input type="text" id="${pfx}_notes" name="notes" class="form-control" maxlength="500" placeholder="${escHtml(ud.notes_ph)}" />
+                </div>
+              </div>
+              <div id="${pfx}_alert" class="security-guard-alert" role="alert"></div>
+              <button type="submit" class="btn btn-primary" style="width:100%; margin-top:14px;">${escHtml(ud.submit_btn)}</button>
+            </form>
+
+            <div id="${pfx}_ok" style="display:none; text-align:center; padding:18px 8px;">
+              <div style="width:52px; height:52px; border-radius:50%; background:var(--teal-50); color:var(--teal-500); font-size:26px; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">✓</div>
+              <h4 id="${pfx}_ok_title" style="font-size:19px; margin-bottom:8px;"></h4>
+              <p id="${pfx}_ok_desc" style="font-size:13.8px; color:var(--ink-600); margin-bottom:16px;"></p>
+              <div id="${pfx}_ok_actions" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <a id="${pfx}_wa_btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${escHtml(ud.ok_wa_btn)}</a>
+                <a id="${pfx}_mail_btn" href="#" class="btn btn-navy btn-sm">${escHtml(ud.ok_mail_btn)}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const fileInput = document.getElementById(`${pfx}_file`);
+    const chip = document.getElementById(`${pfx}_chip`);
+    const alertBox = document.getElementById(`${pfx}_alert`);
+    const form = document.getElementById(`${pfx}_form`);
+
+    if (fileInput && chip) {
+      fileInput.onchange = function () {
+        alertBox.classList.remove('visible');
+        const f = fileInput.files && fileInput.files[0];
+        if (!f) {
+          chip.style.display = 'none';
+          return;
+        }
+        const okExt = /\.(pdf|jpe?g|png|webp|docx?)$/i.test(f.name);
+        if (!okExt) {
+          alertBox.textContent = ud.err_file_type;
+          alertBox.classList.add('visible');
+          fileInput.value = '';
+          chip.style.display = 'none';
+          return;
+        }
+        if (f.size > 10 * 1024 * 1024) {
+          alertBox.textContent = ud.err_file_size;
+          alertBox.classList.add('visible');
+          fileInput.value = '';
+          chip.style.display = 'none';
+          return;
+        }
+        const mb = (f.size / (1024 * 1024)).toFixed(2);
+        chip.textContent = `📎 ${ud.file_ready} ${f.name} (${mb} MB)`;
+        chip.style.display = 'inline-flex';
+      };
+    }
+
+    if (form) {
+      form.onsubmit = function (e) {
+        e.preventDefault();
+        alertBox.classList.remove('visible');
+        if (document.getElementById(`${pfx}_hp`).value) return;
+
+        const name = document.getElementById(`${pfx}_name`).value.trim();
+        const phone = document.getElementById(`${pfx}_phone`).value.trim();
+        const email = document.getElementById(`${pfx}_email`).value.trim();
+        const docType = document.getElementById(`${pfx}_type`).value;
+        const notes = document.getElementById(`${pfx}_notes`).value.trim();
+        const f = fileInput && fileInput.files ? fileInput.files[0] : null;
+
+        if (!name || !phone || !email) {
+          alertBox.textContent = ud.err_req;
+          alertBox.classList.add('visible');
+          return;
+        }
+        if (containsSensitiveSSN(notes) || containsSensitiveSSN(name)) {
+          alertBox.textContent = tc('modal_err_ssn');
+          alertBox.classList.add('visible');
+          return;
+        }
+
+        const fileLabel = f ? f.name : 'Document / Photo';
+        const summaryText = `Request: ${docType}\nClient: ${name}\nPhone: ${phone}\nEmail: ${email}\nFile: ${fileLabel}\nNotes: ${notes}`;
+
+        function showChannelFallback() {
+          form.style.display = 'none';
+          const okBox = document.getElementById(`${pfx}_ok`);
+          okBox.style.display = 'block';
+          document.getElementById(`${pfx}_ok_title`).textContent = ud.ok_ready_title;
+          document.getElementById(`${pfx}_ok_desc`).textContent = ud.ok_ready_desc.replace('{file}', fileLabel);
+          document.getElementById(`${pfx}_wa_btn`).href =
+            `https://wa.me/${encodeURIComponent(cfg.whatsappDigits)}?text=${encodeURIComponent('Mattexx LLC Photo/PDF Submission:\n' + summaryText)}`;
+          document.getElementById(`${pfx}_mail_btn`).href =
+            `mailto:${cfg.emailPrimary}?subject=${encodeURIComponent(docType + ' — ' + name)}&body=${encodeURIComponent(summaryText + '\n\n(Please attach your file: ' + fileLabel + ')')}`;
+        }
+
+        // Try Hostinger PHP multipart endpoint first; gracefully fall back on GitHub Pages static host
+        if (window.fetch && window.FormData) {
+          const fd = new FormData(form);
+          fetch('api/upload-quote.php', { method: 'POST', body: fd })
+            .then(function (r) {
+              if (!r.ok) throw new Error('Static host');
+              return r.json();
+            })
+            .then(function (data) {
+              if (data && data.ok) {
+                form.style.display = 'none';
+                const okBox = document.getElementById(`${pfx}_ok`);
+                okBox.style.display = 'block';
+                document.getElementById(`${pfx}_ok_title`).textContent = ud.ok_hostinger_title;
+                document.getElementById(`${pfx}_ok_desc`).textContent = ud.ok_hostinger_desc;
+                document.getElementById(`${pfx}_ok_actions`).style.display = 'none';
+              } else {
+                showChannelFallback();
+              }
+            })
+            .catch(function () {
+              showChannelFallback();
+            });
+        } else {
+          showChannelFallback();
+        }
+      };
+    }
+  }
+
+  function renderDocUploadModules() {
+    mountSingleUploadCard('docQuoteUploadMount', 'translation');
+    mountSingleUploadCard('labOrderUploadMount', 'laborder');
+  }
+
+  /* ================= 7. SMART 404 LEGACY GOOGLE URL RESCUE (4-LANG) ================= */
+  function detectLegacyUrlRecommendation(rawPath) {
+    const p = String(rawPath || '').toLowerCase();
+    if (/dna|paternity|maternity|immigration|sibling|twin/.test(p)) {
+      return { title: 'DNA & Relationship Testing (Legal, USCIS & Informational)', href: 'services.html?cat=dna' };
+    }
+    if (/blood|phlebotomy|titer|wellness|cbc|lipid|heavy-metal/.test(p)) {
+      return { title: 'Clinical Phlebotomy, Specialty Kits & Lab Draws', href: 'services.html?cat=phlebotomy' };
+    }
+    if (/fingerprint|livescan|i-9|i9|everify|background/.test(p)) {
+      return { title: 'Electronic LiveScan Fingerprinting & Form I-9 / E-Verify', href: 'services.html?cat=fingerprinting' };
+    }
+    if (/notary|translat|interpret|spanish|creole|french|courier/.test(p)) {
+      return { title: 'Florida Notary Public, Document Translation & Multilingual Support', href: 'multilingual-notary.html' };
+    }
+    if (/respirator|fit-test|osha|glucose|blood-pressure/.test(p)) {
+      return { title: 'Occupational Health & OSHA Respirator Fit Testing', href: 'services.html?cat=occupational' };
+    }
+    if (/mobile|emergency|after-hours|on-site/.test(p)) {
+      return { title: '24/7 Emergency & Scheduled Mobile On-Site Testing', href: 'mobile-testing.html' };
+    }
+    if (/employer|corporate|tpa/.test(p)) {
+      return { title: 'Employer, DOT & TPA Corporate Solutions', href: 'employers.html' };
+    }
+    if (/about-3|privacy|policy|cancel|terms/.test(p)) {
+      return { title: 'Privacy Policy, HIPAA Confidentiality & 24h Cancellation Terms', href: 'privacy-terms.html' };
+    }
+    if (/contact|intake|about/.test(p)) {
+      return { title: 'About Mattexx LLC, Jacksonville Map & Contact Intake', href: 'about-contact.html' };
+    }
+    if (/dot|drug|alcohol|urine|breath|hair|nail|saliva|booking|service|shop|product/.test(p)) {
+      return { title: 'DOT & Non-DOT Drug, Alcohol & Clinical Booking Catalog', href: 'services.html' };
+    }
+    return null;
+  }
+
+  function renderSmart404Rescue() {
+    const mount = document.getElementById('smart404Mount');
+    if (!mount || !window.SMART_404_DATA) return;
+
+    const sd = window.SMART_404_DATA[currentLang] || window.SMART_404_DATA.en;
+    const matched = detectLegacyUrlRecommendation(window.location.pathname + ' ' + window.location.search);
+
+    mount.innerHTML = `
+      <div class="pillar-card" style="padding:36px 28px; max-width:920px; margin:0 auto;">
+        <span class="eyebrow eyebrow-light">${escHtml(sd.eyebrow)}</span>
+        <h1 style="font-size:32px; margin:8px 0 12px;">${escHtml(sd.title)}</h1>
+        <p style="font-size:15.5px; color:var(--ink-600); margin-bottom:24px;">${escHtml(sd.sub)}</p>
+
+        ${matched ? `
+          <div class="rescue-match-box">
+            <div>
+              <span class="tag tag-teal" style="margin-bottom:6px; display:inline-block;">${escHtml(sd.match_tag)}</span>
+              <h3 style="font-size:20px; margin:0;">${escHtml(matched.title)}</h3>
+            </div>
+            <a href="${escHtml(matched.href)}" class="btn btn-primary">${escHtml(sd.match_btn)}</a>
+          </div>
+        ` : ''}
+
+        <div class="search-box" style="max-width:100%; margin-bottom:20px;">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="rescue404Search" placeholder="${escHtml(sd.search_ph)}" maxlength="80" />
+        </div>
+
+        <div id="rescue404Results" class="grid-2" style="gap:14px; margin-bottom:26px;"></div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap; padding-top:18px; border-top:1px solid var(--border); justify-content:space-between; align-items:center;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="services.html" class="btn btn-primary">${escHtml(sd.cat_btn)}</a>
+            <a href="index.html" class="btn btn-outline">${escHtml(sd.home_btn)}</a>
+          </div>
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--ink-500); margin-bottom:4px;">${escHtml(sd.urgent_lbl)}</div>
+            <a href="${escHtml(cfg.phoneEmergencyHref)}" class="btn btn-urgent btn-sm">📞 ${escHtml(cfg.phoneEmergency)}</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const sInput = document.getElementById('rescue404Search');
+    const rBox = document.getElementById('rescue404Results');
+
+    function update404List(q) {
+      if (!rBox || !window.SERVICES_CATALOG) return;
+      const list = window.SERVICES_CATALOG.map(getLocalizedCatalogItem);
+      const cleanQ = String(q || '').trim().toLowerCase();
+      const topMatches = (cleanQ
+        ? list.filter(it =>
+            it.name.toLowerCase().includes(cleanQ) ||
+            it.desc.toLowerCase().includes(cleanQ) ||
+            (it.origName && it.origName.toLowerCase().includes(cleanQ)))
+        : list.slice(0, 6)
+      ).slice(0, 6);
+
+      rBox.innerHTML = topMatches.map(it => `
+        <a href="services.html?cat=${escHtml(it.category)}" class="chat-action-link" style="padding:14px 16px;">
+          <div>
+            <div style="font-size:14.5px; font-weight:800; color:var(--heading-color);">${escHtml(it.name)}</div>
+            <div style="font-size:12.5px; color:var(--teal-600); font-weight:700;">${escHtml(it.price)} · ${escHtml(it.duration)}</div>
+          </div>
+          <span>→</span>
+        </a>
+      `).join('');
+    }
+
+    update404List('');
+    if (sInput) {
+      sInput.oninput = function (e) {
+        update404List(e.target.value);
+      };
+    }
+  }
+
+  /* ================= 8. MOBILE & TRANSLATION CALCULATORS (CSP-SAFE) ================= */
   function initCalculators() {
     const estService = document.getElementById('estService');
     const estMiles = document.getElementById('estMiles');
@@ -805,13 +1377,12 @@
     }
   }
 
-  /* ================= 4. HARDENED PAGE FORMS (EMPLOYER & CONTACT) ================= */
+  /* ================= 9. HARDENED PAGE FORMS (EMPLOYER & CONTACT) ================= */
   function bindHardenedForm(formId, successId, subjectPrefix) {
     const form = document.getElementById(formId);
     const success = document.getElementById(successId);
     if (!form || !success) return;
 
-    // Inject Honeypot & Security Alert Box dynamically if not present
     if (!form.querySelector('.hp-trap')) {
       const hpDiv = document.createElement('div');
       hpDiv.className = 'hp-trap';
@@ -835,14 +1406,14 @@
       secAlert.classList.remove('visible');
 
       const fd = new FormData(form);
-      if (fd.get('hp_org_website')) return; // Bot caught
+      if (fd.get('hp_org_website')) return;
 
       const lines = [];
       for (const [k, v] of fd.entries()) {
         if (k === 'hp_org_website') continue;
         const val = String(v || '').trim();
         if (containsSensitiveSSN(val)) {
-          secAlert.textContent = '🔒 Security & HIPAA Alert: Please remove any 9-digit Social Security Number from online fields. Sensitive IDs are verified securely in person.';
+          secAlert.textContent = tc('modal_err_ssn');
           secAlert.classList.add('visible');
           return;
         }
@@ -866,7 +1437,6 @@
 
   /* ================= GLOBAL DELEGATED EVENT LISTENERS (ZERO INLINE JS) ================= */
   document.addEventListener('click', function (e) {
-    // 1. Open Booking Modal trigger
     const bookTrigger = e.target.closest('[data-open-booking]');
     if (bookTrigger) {
       e.preventDefault();
@@ -876,7 +1446,6 @@
       return;
     }
 
-    // 2. Wizard triggers
     const wizGrpBtn = e.target.closest('[data-wiz-group]');
     if (wizGrpBtn) {
       wizGroupKey = wizGrpBtn.getAttribute('data-wiz-group');
@@ -900,7 +1469,6 @@
       return;
     }
 
-    // 3. Coverage Zone triggers
     const zoneBtn = e.target.closest('[data-zone-id]');
     if (zoneBtn) {
       activeZoneId = zoneBtn.getAttribute('data-zone-id');
@@ -908,7 +1476,6 @@
       return;
     }
 
-    // 4. Close Mobile Nav & Chat Popover on outside click
     const nav = document.getElementById('mainNav');
     const menuBtn = document.getElementById('mobileMenuBtn');
     if (nav && nav.classList.contains('open') && !nav.contains(e.target) && e.target !== menuBtn) {
@@ -942,7 +1509,6 @@
   });
 
   document.addEventListener('DOMContentLoaded', function () {
-    // Whitelist URL ?cat= parameter
     try {
       const params = new URLSearchParams(window.location.search);
       const catParam = params.get('cat');
@@ -951,9 +1517,7 @@
       }
     } catch (e) {}
 
-    renderGlobalChrome();
-    renderTestWizard();
-    renderCoverageExplorer();
+    refreshAllLocalizedUI();
     initCalculators();
 
     bindHardenedForm('employerForm', 'employerSuccess', 'B2B Employer / TPA Account Inquiry — Mattexx LLC');
@@ -966,7 +1530,5 @@
         renderCatalogIfPresent();
       });
     }
-
-    renderCatalogIfPresent();
   });
 })();

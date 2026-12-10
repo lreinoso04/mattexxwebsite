@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <title>Florida Notary, Document Translation (ES/FR/HT) &amp; Bilingual Support | Mattexx LLC</title>
@@ -170,6 +170,9 @@
           <button type="button" class="btn btn-primary" style="width:100%;" data-open-booking="Document Translation Quote / Submission">Submit Document for Translation</button>
         </div>
       </div>
+
+      <!-- PHOTO / PDF DOCUMENT TRANSLATION QUOTE UPLOADER -->
+      <div style="margin-top: 38px;" id="docQuoteUploadMount"></div>
     </div>
   </section>
 
@@ -259,6 +262,7 @@
   <div id="global-footer"></div>
 
   <script src="assets/js/site-data.js"></script>
+  <script src="assets/js/i18n-full.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <title>Services, Pricing &amp; Online Booking | Mattexx LLC — Jacksonville, FL</title>
@@ -149,6 +149,12 @@
         </div>
       </div>
 
+      <!-- PHOTO / PDF LAB REQUISITION PRE-CHECK UPLOADER -->
+      <div style="margin-top: 44px;" id="labOrderUploadMount"></div>
+
+      <!-- RESULTS TURNAROUND TIMELINE -->
+      <div style="margin-top: 56px;" id="turnaroundTimelineMount"></div>
+
       <!-- NEW FEATURE 2: INTERACTIVE PREPARATION & WHAT-TO-BRING CHECKLIST -->
       <div style="margin-top: 56px; max-width: 940px; margin-left: auto; margin-right: auto;">
         <div class="section-head center" style="margin-bottom: 28px;">
@@ -210,6 +216,7 @@
   <div id="global-footer"></div>
 
   <script src="assets/js/site-data.js"></script>
+  <script src="assets/js/i18n-full.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
