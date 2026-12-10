@@ -82,8 +82,8 @@
 
   function getHeaderLogoSrc() {
     return currentTheme === 'dark'
-      ? 'assets/logos/mattexx-logo-dark-bg.svg'
-      : 'assets/logos/mattexx-logo-primary.svg';
+      ? 'assets/logos/mattexx-logo-dark-bg.png'
+      : 'assets/logos/mattexx-logo-primary.png';
   }
 
   /* ================= GLOBAL HEADER, FOOTER & ACCESSIBILITY ================= */
@@ -123,7 +123,7 @@
         <header class="site-header">
           <div class="container header-inner">
             <a href="index.html" class="brand-logo" aria-label="Mattexx LLC Home">
-              <img id="headerBrandLogo" src="${escHtml(getHeaderLogoSrc())}" alt="Mattexx LLC — Testing. Identification. Confidence." width="210" height="44" />
+              <img id="headerBrandLogo" src="${escHtml(getHeaderLogoSrc())}" alt="Mattexx LLC — Testing. Identification. Confidence." width="220" height="50" />
             </a>
 
             <nav class="nav-menu" id="mainNav" aria-label="Primary Navigation">
@@ -159,7 +159,7 @@
           <div class="container">
             <div class="footer-grid">
               <div class="footer-col">
-                <img src="assets/logos/mattexx-logo-dark-bg.svg" alt="Mattexx LLC" class="footer-logo" width="195" height="42" />
+                <img src="assets/logos/mattexx-logo-original-full-dark-bg.png" alt="Mattexx LLC — Testing. Identification. Confidence." class="footer-logo" width="232" height="194" />
                 <p style="font-size: 14px; margin-bottom: 14px; color: #E2E8F0; font-weight: 600;" data-i18n="footer_tagline">${escHtml(t('footer_tagline'))}</p>
                 <p style="font-size: 13.5px; color: #94A3B8; line-height: 1.55;">
                   Certified DOT 49 CFR Part 40 specimen collection, clinical phlebotomy, DNA testing, LiveScan fingerprinting, Florida Notary &amp; multilingual support in Jacksonville, FL.
@@ -526,7 +526,7 @@
       const box = document.getElementById('modalSuccessBox');
       box.style.display = 'block';
       document.getElementById('modalSuccessSummary').textContent =
-        `Thank you, ${name}! Your request for "${svc}" on ${date} (${time}) is ready. In Wix, this links directly to Wix Bookings calendar checkout.`;
+        `Thank you, ${name}! Your request for "${svc}" on ${date} (${time}) is ready. Click below to send your pre-filled appointment request directly to our Jacksonville clinical coordinator, or call us now for immediate confirmation.`;
       document.getElementById('modalMailtoBtn').href = `mailto:${cfg.emailPrimary}?subject=${subject}&body=${body}`;
     };
   }
