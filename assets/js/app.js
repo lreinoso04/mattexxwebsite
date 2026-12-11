@@ -109,8 +109,8 @@
 
   function getHeaderLogoSrc() {
     return currentTheme === 'dark'
-      ? 'assets/logos/mattexx-logo-dark-bg.png'
-      : 'assets/logos/mattexx-logo-primary.png';
+      ? 'assets/logos/mattexx-logo-dark-bg.png?v=6'
+      : 'assets/logos/mattexx-logo-primary.png?v=6';
   }
 
   /* ================= GLOBAL HEADER, FOOTER & ACCESSIBILITY ================= */
@@ -186,7 +186,7 @@
           <div class="container">
             <div class="footer-grid">
               <div class="footer-col">
-                <img src="assets/logos/mattexx-logo-original-full-dark-bg.png" alt="Mattexx LLC — Testing. Identification. Confidence." class="footer-logo" width="232" height="194" />
+                <img src="assets/logos/mattexx-logo-original-full-dark-bg.png?v=6" alt="Mattexx LLC — Testing. Identification. Confidence." class="footer-logo" width="232" height="194" />
                 <p style="font-size: 14px; margin-bottom: 14px; color: #E2E8F0; font-weight: 600;">${escHtml(t('footer_tagline'))}</p>
                 <p style="font-size: 13.5px; color: #94A3B8; line-height: 1.55;">
                   ${escHtml(tc('footer_desc'))}
